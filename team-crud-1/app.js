@@ -26,7 +26,7 @@ function onMovieRender (movie){
                         <td>${i + 1}</td>
                         <td><img src="${element.poster}" alt="" class="img-fluid"></td>
                         <td>${element.movieName}</td>
-                        <td>${element.director}}</td>
+                        <td>${element.director}</td>
                         <td>${element.genre}</td>
                         <td>${element.releaseYear}</td>
                         <td class="d-flex justify-content-between">
@@ -62,7 +62,7 @@ function onmoviesAdd(eve){
     let tr = document.createElement('tr');
     tr.id = movie_obj.movieID;
     tr.innerHTML= ` <tr>
-                        <td>${movie_obj.length}</td>
+                        <td>${movieArr.length}</td>
                         <td><img src="${movie_obj.poster}" alt="" class="img-fluid"></td>
                         <td>${movie_obj.movieName}</td>
                         <td>${movie_obj.director}</td>
