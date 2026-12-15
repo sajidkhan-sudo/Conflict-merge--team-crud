@@ -26,7 +26,7 @@ function onMovieRender (movie){
                         <td>${i + 1}</td>
                         <td><img src="${element.poster}" alt="" class="img-fluid"></td>
                         <td>${element.movieName}</td>
-                        <td>${element.director}}</td>
+                        <td>${element.director}</td>
                         <td>${element.genre}</td>
                         <td>${element.releaseYear}</td>
                         <td class="d-flex justify-content-between">
