@@ -63,8 +63,8 @@ function onmoviesAdd(eve){
     tr.id = movie_obj.movieID;
     tr.innerHTML= ` <tr>
                         <td>${movie_obj.length}</td>
-                        <td><img src="${movie_obj.poster}}" alt="" class="img-fluid"></td>
-                        <td>${movie_obj.movieName}}</td>
+                        <td><img src="${movie_obj.poster}" alt="" class="img-fluid"></td>
+                        <td>${movie_obj.movieName}</td>
                         <td>${movie_obj.director}</td>
                         <td>${movie_obj.genre}</td>
                         <td>${movie_obj.releaseYear}</td>
