@@ -1,6 +1,6 @@
-// 7. Delete Movie Function
+// Delete Movie Function
 
-function onMovieDelete(index) {
+function onMovieDelete(id) {
 
     let confirmDelete = confirm(
         "Are you sure you want to delete this movie?"
@@ -59,7 +59,7 @@ function resetForm() {
 }
 
 
-// 9. Cancel Edit Function
+// Cancel Edit Function
 
 cancelBtn.addEventListener("click", function() {
 
