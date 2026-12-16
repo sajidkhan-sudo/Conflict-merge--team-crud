@@ -24,7 +24,7 @@ function onMovieRender (movie){
     movie.forEach((element,i) => {
         result+=   ` <tr>
                         <td>${i + 1}</td>
-                        <td><img src="${element.poster}" alt="" class="img-fluid"></td>
+                        <td><img src="${element.poster}" alt="" class="movie-poster"></td>
                         <td>${element.movieName}</td>
                         <td>${element.director}</td>
                         <td>${element.genre}</td>
@@ -63,7 +63,7 @@ function onmoviesAdd(eve){
     tr.id = movie_obj.movieID;
     tr.innerHTML= ` 
                         <td>${movieArr.length}</td>
-                        <td><img src="${movie_obj.poster}" alt="" class="img-fluid"></td>
+                        <td><img src="${movie_obj.poster}" alt="" class="movie-poster"></td>
                         <td>${movie_obj.movieName}</td>
                         <td>${movie_obj.director}</td>
                         <td>${movie_obj.genre}</td>
