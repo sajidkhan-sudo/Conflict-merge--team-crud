@@ -71,7 +71,7 @@ function onmoviesAdd(eve){
                         <td class="d-flex justify-content-between">
                             <button class="btn-sm btn-outline-primary"><i class="fa-regular fa-pen-to-square"></i></button>
                             <button class="btn-sm btn-outline-primary"><i class="fa-solid fa-trash-can"></i></button>
-                        </td>
+                        </td>`
                    
     movieContainer.append(tr);
 
