@@ -153,6 +153,7 @@ cancelBtn.addEventListener("click", function() {
 });
 
 
-// 10. Initial Movie Display
+
 
 onMovieRender(movieArr);
+
