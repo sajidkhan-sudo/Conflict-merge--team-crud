@@ -81,6 +81,11 @@ function onmoviesAdd(eve){
 
 movieForm.addEventListener("submit",onmoviesAdd);
 
+
+
+
+//=============================================================== Delete by (koyelika) ===========================================================//
+
 // 7. Delete Movie Function
 
 function onMovieDelete(id) {
@@ -156,4 +161,7 @@ cancelBtn.addEventListener("click", function() {
 
 
 onMovieRender(movieArr);
+
+
+// ======================================================================== edit and update by (priyanka) =======================================//
 
