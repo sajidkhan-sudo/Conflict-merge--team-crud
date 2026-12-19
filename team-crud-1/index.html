@@ -14,34 +14,38 @@
         <div class="row">
             <div class="col-md-4">
                 <form id="movieForm" >
-                    <h2>Add Movies</h2>
+                    <h2 id="formTitle">Add Movies</h2>
+            
                     <div class="form-group">
-                    <div class="form-group">
-                        <label for="postercontrol" >Poster URL</label>
-                        <input type="text" class="form-control" id="movie-poster" required>
+                        <label for="MoviePoster" >Poster URL</label>
+                        <input type="text" class="form-control" id="MoviePoster" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="movie Name" >Movie Name </label>
-                        <input type="text" class="form-control" id="movie-name" required>
+                        <label for="MovieName" >Movie Name </label>
+                        <input type="text" class="form-control" id="MovieName" required>
                     </div>
 
                      <div class="form-group">
                         <label for="director" >Director</label>
-                        <input type="text" class="form-control" id="movie-director" required>
+                        <input type="text" class="form-control" id="director" required>
                     </div>
 
                      <div class="form-group">
                         <label for="genre" > Genre</label>
-                        <input type="text" class="form-control" id="movie-genre" required>
+                        <input type="text" class="form-control" id="genre" required>
                     </div>
 
                      <div class="form-group">
-                        <label for="release year" >Release Year</label>
-                        <input type="text" class="form-control" id="movie-release-year" required>
+                        <label for="releaseyear" >Release Year</label>
+                        <input type="text" class="form-control" id="releaseYear" required>
                      </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Add Movie</button>
+                    <div class="d-flex justify-content-center">
+                        <button type="button" class="btn btn-warning d-none" id="Updatebtn">Update Movie</button>
+                        <button type="button" class="btn btn-secondary d-none" id="cancelbtn">Cancel Update</button>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block">Add Movie</button>
                 </form>
             </div>
             <div class="col-md-8">
@@ -57,7 +61,7 @@
                         <th scope="col">Actions</th>
                     </tr>
                    </thead>
-                   <tbody id="movie-container">
+                   <tbody id="movieContainer">
                    
                    </tbody>
                 </table>
