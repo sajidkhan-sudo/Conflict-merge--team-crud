@@ -26,27 +26,68 @@ if(localStorage.getItem('MoviesArr')){
 
 // ====================================================== UPDATE by (priyanka) ======================================================//
 
-
+function onUpdate () {
+    let Update_id = localStorage.getItem('edit_id');
+    let Updated_obj = {
+        MovieName : movieNameCtrl.value,
+        MoviePoster : posterCtrl.value,
+        Director : DirectorCtrl.value,
+        Genre : genreCtrl.value,
+        ReleaseYear : releaseYearCtrl.value,
+        MovieID : Update_id
+    }
+    let getindex = MoviesArr.findIndex(i => i.MovieID == Update_id);
+    MoviesArr[getindex] = Updated_obj;
+    localStorage.setItem('MovieArr', JSON.stringify(MoviesArr));
+    movieForm.reset();
+    onRenderUI(MoviesArr);
+    submitBtn.classList.remove('d-none');
+    cancelBtn.classList.add('d-none');
+    Updatebtn.classList.add('d-none');
+    heading.innerText = "Add Movie"
+}
 
 
 // ====================================================== EDIT by (priyanka) =======================================================//
 
+function onEdit(id) {
+    let Edit_id = id.closest('tr').id;
+    localStorage.setItem('edit_id', Edit_id);
+    let Edit_obj = MoviesArr.find(f => f.MovieID == Edit_id);
+    movieNameCtrl.value = Edit_obj.MovieName;
+    posterCtrl.value = Edit_obj.MoviePoster;
+    DirectorCtrl.value = Edit_obj.Director;
+    releaseYearCtrl.value = Edit_obj.ReleaseYear;
+    genreCtrl.value = Edit_obj.Genre;
 
+    submitBtn.classList.add('d-none');
+    cancelBtn.classList.remove('d-none');
+    Updatebtn.classList.remove('d-none');
+    heading.innerText = 'Update Movie'
+}
+
+function cancelHdl (){
+    movieForm.reset();
+    submitBtn.classList.remove('d-none');
+    Updatebtn.classList.add('d-none');
+    cancelBtn.classList.add('d-none');
+    heading.innerText = "Add Movie"
+}
 
 // ====================================================== READ by (sajid) ==========================================================//
 
 function onRenderUI (arr) {
     let result = ``;
     arr.forEach((ele, i) => {
-        result += `<tr>
+        result += `<tr id="${ele.MovieID}">
                        <td>${i + 1}</td>
                        <td><img src="${ele.MoviePoster}" alt="${ele.MovieName}" class = "movie-poster"></td>
                        <td>${ele.MovieName}</td>
-                       <td>${ele.MovieName}</td>
+                       <td>${ele.Director}</td>
                        <td>${ele.Genre}</td>
                        <td>${ele.ReleaseYear}</td>
                        <td>
-                           <button class="btn btn-sm btn-outline-info" onclick=""><i class="fa-solid fa-pen-to-square"></i></button>
+                           <button class="btn btn-sm btn-outline-info" onclick="onEdit(this)"><i class="fa-solid fa-pen-to-square"></i></button>
                            <button class="btn btn-sm btn-outline-danger" onclick=""><i class="fa-solid fa-trash"></i></button>
                        </td>
                    </tr>`
@@ -82,7 +123,7 @@ function onMovieAdd (eve) {
                     <td>${MovieObj.Genre}</td>
                     <td>${MovieObj.ReleaseYear}</td>
                     <td>
-                       <button class="btn btn-sm btn-outline-info" onclick=""><i class="fa-solid fa-pen-to-square"></i></button>
+                       <button class="btn btn-sm btn-outline-info" onclick="onEdit(this)"><i class="fa-solid fa-pen-to-square"></i></button>
                        <button class="btn btn-sm btn-danger" onclick=""><i class="fa-solid fa-trash"></i></button>
                    </td>`
 
@@ -92,3 +133,5 @@ function onMovieAdd (eve) {
 
 
 movieForm.addEventListener('submit', onMovieAdd);
+Updatebtn.addEventListener('click', onUpdate);
+cancelBtn.addEventListener('click',cancelHdl)
