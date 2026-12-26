@@ -11,3 +11,14 @@
     object-fit: cover;
     border-radius: 5px;
 }
+
+.col-md-4 {
+    background-color: rgb(125, 157, 159);
+    text-align: center;
+    border-radius: 19px;
+    padding: 10px;
+}
+
+.table{
+    background-color: rgb(102, 149, 191);
+}
