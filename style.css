@@ -22,3 +22,10 @@
 .table{
     border-radius: 20px;
 }
+
+h3{
+    border: 2px solid black;
+    border-radius: 8px;
+    padding-left: 50px;
+    background-color: rgb(124, 182, 183);
+}
