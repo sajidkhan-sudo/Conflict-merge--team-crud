@@ -12,12 +12,23 @@ const movieContainer = document.getElementById('movieContainer');
 const movieForm = document.getElementById('movieForm');
 
 
-let MoviesArr = [];                            // IN MEMORY DB  (LOCAL STATE)  //
+let MoviesArr = [
+    {
+  MovieID: "mov_101",
+  MovieName: "Inception",
+  MoviePoster: "https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_FMjpg_UX1000_.jpg",
+  Director: "Christopher Nolan",
+  ReleaseYear: 2010,
+  Genre: ["Sci-Fi", "Action", "Thriller"]
+}
+];                            // IN MEMORY DB  (LOCAL STATE)  //
+
 
 if(localStorage.getItem('MoviesArr')){
-   MoviesArr = JSON.parse(localStorage.getItem('MoviesArr'));   
+    MoviesArr = JSON.parse(localStorage.getItem('MoviesArr')) || MoviesArr;   
 }
 
+onRenderUI(MoviesArr)
 
 // ====================================================== DELETE by (koyelikacodes) ====================================================//
  function movieDelete(movie) {
@@ -37,8 +48,10 @@ if(localStorage.getItem('MoviesArr')){
         if (result.isConfirmed) {
 
             let Delete_OBJ = MoviesArr.findIndex(
-                m => m.MovieId == Delete_ID
+                m => m.MovieID == Delete_ID
             );
+            console.log(Delete_OBJ);
+            
 
             if (Delete_OBJ === -1) return;
 
@@ -48,11 +61,11 @@ if(localStorage.getItem('MoviesArr')){
 
             movie.closest('tr').remove();
 
-            if (localStorage.getItem('edit-id') === Delete_ID) {
+            if (localStorage.getItem('edit_id') === Delete_ID) {
                 movieForm.reset();
-                localStorage.removeItem('edit-id');
-                btnAdd.classList.remove('d-none');
-                btnUpdate.classList.add('d-none');
+                localStorage.removeItem('edit_id');
+                submitBtn.classList.remove('d-none');
+                Updatebtn.classList.add('d-none');
             }
 
             Swal.fire({
@@ -127,9 +140,9 @@ function onRenderUI (arr) {
                        <td>${ele.Director}</td>
                        <td>${ele.Genre}</td>
                        <td>${ele.ReleaseYear}</td>
-                       <td>
+                       <td class='d-flex justify-content-between'>
                            <button class="btn btn-sm btn-outline-info" onclick="onEdit(this)"><i class="fa-solid fa-pen-to-square"></i></button>
-                           <button class="btn btn-sm btn-outline-danger" onclick=""><i class="fa-solid fa-trash"></i></button>
+                           <button class="btn btn-sm btn-outline-danger" onclick="movieDelete(this)"><i class="fa-solid fa-trash"></i></button>
                        </td>
                    </tr>`
     });
@@ -163,16 +176,17 @@ function onMovieAdd (eve) {
                     <td>${MovieObj.Director}</td>
                     <td>${MovieObj.Genre}</td>
                     <td>${MovieObj.ReleaseYear}</td>
-                    <td>
+                    <td class='d-flex justify-content-between'>
                        <button class="btn btn-sm btn-outline-info" onclick="onEdit(this)"><i class="fa-solid fa-pen-to-square"></i></button>
-                       <button class="btn btn-sm btn-danger" onclick=""><i class="fa-solid fa-trash"></i></button>
+                       <button class="btn btn-sm btn-outline-danger" onclick="movieDelete(this)"><i class="fa-solid fa-trash"></i></button>
                    </td>`
 
     movieContainer.append(tr);
+    movieForm.reset();
 }
 
 
 
 movieForm.addEventListener('submit', onMovieAdd);
 Updatebtn.addEventListener('click', onUpdate);
-cancelBtn.addEventListener('click',cancelHdl)
+cancelBtn.addEventListener('click',cancelHdl);
