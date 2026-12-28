@@ -36,15 +36,15 @@ if(localStorage.getItem('MoviesArr')){
 
         if (result.isConfirmed) {
 
-            let Delete_OBJ = movieArr.findIndex(
+            let Delete_OBJ = MoviesArr.findIndex(
                 m => m.MovieId == Delete_ID
             );
 
             if (Delete_OBJ === -1) return;
 
-            movieArr.splice(Delete_OBJ, 1);
+            MoviesArr.splice(Delete_OBJ, 1);
 
-            localStorage.setItem('movieArr', JSON.stringify(movieArr));
+            localStorage.setItem('MoviesArr', JSON.stringify(MoviesArr));
 
             movie.closest('tr').remove();
 
@@ -79,7 +79,7 @@ function onUpdate () {
     }
     let getindex = MoviesArr.findIndex(i => i.MovieID == Update_id);
     MoviesArr[getindex] = Updated_obj;
-    localStorage.setItem('MovieArr', JSON.stringify(MoviesArr));
+    localStorage.setItem('MoviesArr', JSON.stringify(MoviesArr));
     movieForm.reset();
     onRenderUI(MoviesArr);
     submitBtn.classList.remove('d-none');
